@@ -5,9 +5,7 @@ layout: default
   <header class="paper-header">
     <a class="back-link" href="{{ '/' | relative_url }}">← 목록으로</a>
     <h1>{{ page.title }}</h1>
-    <p class="post-meta">{% if page.venue %}<b>{{ page.venue }}</b>{% endif %}{% if page.authors %}<span>{{ page.authors }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
-    {% if page.description %}<p class="paper-deck">{{ page.description }}</p>{% endif %}
-    <p class="tag-line">{% for tag in page.tags %}<a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</p>
+    <p class="post-meta">{% for tag in page.tags %}<a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}{% if page.venue %}<span>{{ page.venue }}</span>{% endif %}</p>
   </header>
   <aside class="toc"><p class="nav-label">목차</p><nav id="tocNav" aria-label="목차"></nav></aside>
   <div class="paper-content" id="paperContent">{{ content }}</div>

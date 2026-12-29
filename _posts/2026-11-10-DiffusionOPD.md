@@ -2,7 +2,8 @@
 title: 'DiffusionOPD: A Unified Perspective of On-Policy Distillation in Diffusion Models'
 description: Student가 생성한 On-policy Trajectory에서 각 Teacher와의 Transition 차이를 계산하고, 세 Task의 Distillation Loss를 평균 내어 Student를 학습
 date: 2026-11-10
-tags: [Diffusion, Distillation, OPD]
+tags: [CV]
+keywords: [Diffusion, Distillation, OPD]
 venue: SIGGRAPH Asia 2026
 authors: QUANHAO LI et al.
 ---

@@ -69,11 +69,9 @@ button, input { font: inherit; }
 .post-row { padding: 28px 0 26px; border-bottom: 1px solid var(--line); }
 .post-row h2 { margin: 4px 0 8px; color: var(--ink); font-size: 1.3rem; font-weight: 700; line-height: 1.42; letter-spacing: -.01em; text-wrap: pretty; }
 .post-row h2 a:hover { color: var(--accent); }
-.post-desc { margin: 0 0 10px; }
+.post-desc { margin: 0; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; color: var(--muted); font-size: .9rem; }
-.post-meta b { color: var(--accent); font-weight: 600; }
-.tag-line { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; color: var(--muted); font-size: .92rem; }
-.tag-line a:hover { color: var(--accent); }
+.post-meta a { color: var(--accent); font-weight: 600; }
 .empty-state { color: var(--muted); }
 
 /* 리뷰 본문 */
@@ -81,8 +79,7 @@ button, input { font: inherit; }
 .paper-header { grid-column: 1; padding-bottom: 28px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
 .back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .94rem; }
 .back-link:hover { color: var(--accent); }
-.paper-header h1 { margin: 0 0 14px; color: var(--ink); font-size: 2rem; line-height: 1.35; letter-spacing: -.02em; text-wrap: pretty; }
-.paper-deck { margin: 16px 0 12px; }
+.paper-header h1 { margin: 0 0 12px; color: var(--ink); font-size: 2rem; line-height: 1.35; letter-spacing: -.02em; text-wrap: pretty; }
 .toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 104px; align-self: start; max-height: calc(100vh - 124px); overflow-y: auto; }
 .toc a { display: block; padding: 4px 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .toc a.sub { padding-left: 14px; }

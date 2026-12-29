@@ -18,7 +18,7 @@ permalink: /about/
     "id": {{ post.url | jsonify }},
     "title": {{ post.title | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
-    "tags": {{ post.tags | jsonify }}
+    "tags": {{ post.keywords | default: post.tags | jsonify }}
   }{% unless forloop.last %},{% endunless %}
   {% endfor %}
 ]

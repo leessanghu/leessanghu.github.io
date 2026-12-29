@@ -9,10 +9,9 @@ layout: default
   <div class="post-list" id="postList">
     {% for post in site.posts %}
     <article class="post-row" data-section="{{ post.section | escape }}" data-tags="{{ post.tags | join: '|' | escape }}">
-      <p class="post-meta">{% if post.venue %}<b>{{ post.venue }}</b>{% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></p>
+      <p class="post-meta">{% for tag in post.tags %}<a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}{% if post.venue %}<span>{{ post.venue }}</span>{% endif %}</p>
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <p class="post-desc">{{ post.description | default: post.excerpt | strip_html }}</p>
-      <p class="tag-line">{% for tag in post.tags %}<a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</p>
     </article>
     {% endfor %}
   </div>
