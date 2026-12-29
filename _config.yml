@@ -6,4 +6,18 @@ markdown: kramdown
 permalink: /paper/:title/
 future: true
 exclude: [README.md]
+# 왼쪽 프로필. 비워 두면 그 줄은 표시되지 않습니다.
+profile:
+  name: Sanghu Lee
+  affiliation: 서울과학기술대학교
+  location:
+  github: leessanghu
+  email:
 
+# 왼쪽 카테고리 순서. 글이 1개 이상 있는 카테고리만 표시됩니다.
+# 논문 리뷰가 아닌 글은 글 맨 위 --- 사이에 "section: 구현"처럼 적습니다.
+sections_order: [논문 리뷰, 구현, 공부]
+
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, section: 논문 리뷰}

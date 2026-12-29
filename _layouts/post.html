@@ -1,17 +1,14 @@
 ---
 layout: default
 ---
-<article class="paper-page">
-  <a class="back-link" href="{{ '/' | relative_url }}">← Paper reviews</a>
+<article class="paper">
   <header class="paper-header">
-    <p class="eyebrow">PAPER REVIEW · {{ page.date | date: "%Y" }}</p>
+    <a class="back-link" href="{{ '/' | relative_url }}">← 목록으로</a>
     <h1>{{ page.title }}</h1>
+    <p class="post-meta">{% if page.venue %}<b>{{ page.venue }}</b>{% endif %}{% if page.authors %}<span>{{ page.authors }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
     {% if page.description %}<p class="paper-deck">{{ page.description }}</p>{% endif %}
-    <div class="paper-meta"><time>{{ page.date | date: "%Y.%m.%d" }}</time>{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+    <p class="tag-line">{% for tag in page.tags %}<a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</p>
   </header>
-  <div class="paper-grid">
-    <aside class="toc"><p>ON THIS PAGE</p><nav id="tocNav"></nav></aside>
-    <div class="paper-content" id="paperContent">{{ content }}</div>
-  </div>
+  <aside class="toc"><p class="nav-label">목차</p><nav id="tocNav" aria-label="목차"></nav></aside>
+  <div class="paper-content" id="paperContent">{{ content }}</div>
 </article>
-

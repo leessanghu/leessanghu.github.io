@@ -1,21 +1,29 @@
 <aside class="sidebar" id="sidebar">
-  <a class="identity" href="{{ '/' | relative_url }}">
-    <span class="identity-mark">ML</span>
-    <span><strong>Sanghu Lee</strong><small>AI Research Notes</small></span>
-  </a>
-  <nav aria-label="Research navigation">
-    <p class="nav-label">Library</p>
-    <a href="{{ '/' | relative_url }}" class="nav-link">All papers <span>{{ site.posts.size }}</span></a>
-    <a href="{{ '/about/' | relative_url }}" class="nav-link">Research map</a>
-    <p class="nav-label">Topics</p>
-    {% assign all_tags = site.posts | map: "tags" | join: "," | split: "," | uniq | sort %}
-    {% for tag in all_tags %}
-      {% assign tag = tag | strip %}
-      {% if tag != "" %}
-      <a href="{{ '/' | relative_url }}?topic={{ tag | url_encode }}" class="nav-link topic-link" data-topic="{{ tag }}">{{ tag }}</a>
-      {% endif %}
+  <div class="profile">
+    <strong>{{ site.profile.name }}</strong>
+    <p>{{ site.description }}</p>
+    <ul>
+      {% if site.profile.affiliation %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.6 8.5 2.6 12 0v-5.5M22 9v6"/></svg>{{ site.profile.affiliation }}</li>{% endif %}
+      {% if site.profile.location %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.8 7-8.3 7-11.5a7 7 0 0 0-14 0c0 3.2 2.5 6.7 7 11.5z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{ site.profile.location }}</li>{% endif %}
+      {% if site.profile.github %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><a href="https://github.com/{{ site.profile.github }}" target="_blank" rel="noreferrer">GitHub</a></li>{% endif %}
+      {% if site.profile.email %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg><a href="mailto:{{ site.profile.email }}">Email</a></li>{% endif %}
+    </ul>
+  </div>
+  <nav class="topics" aria-label="카테고리">
+    <a href="{{ '/' | relative_url }}" class="topic-link section-link" data-filter="">전체 글 <span>{{ site.posts.size }}</span></a>
+    {% for section in site.sections_order %}
+    {% assign section_posts = site.posts | where: "section", section %}
+    {% if section_posts.size > 0 %}
+    <a href="{{ '/' | relative_url }}?section={{ section | url_encode }}" class="topic-link section-link" data-filter="section:{{ section | escape }}">{{ section }} <span>{{ section_posts.size }}</span></a>
+    {% if section == site.sections_order.first %}
+    {% assign tag_names = "" | split: "" %}
+    {% for tag in site.tags %}{% assign tag_names = tag_names | push: tag[0] %}{% endfor %}
+    {% assign tag_names = tag_names | sort %}
+    {% for name in tag_names %}
+    <a href="{{ '/' | relative_url }}?topic={{ name | url_encode }}" class="topic-link" data-filter="topic:{{ name | escape }}">{{ name }} <span>{{ site.tags[name].size }}</span></a>
+    {% endfor %}
+    {% endif %}
+    {% endif %}
     {% endfor %}
   </nav>
-  <div class="sidebar-foot"><span class="status-dot"></span> Learning in public</div>
 </aside>
-
